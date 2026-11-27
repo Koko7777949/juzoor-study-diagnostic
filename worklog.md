@@ -1506,3 +1506,71 @@ Stage Summary:
 - Web repo has no PWA files, no Capacitor, standard viewport
 - Mobile repo has PWA manifest, Capacitor config, app-like viewport, install prompt
 - Both repos share the same core app but are clearly differentiated
+
+---
+Task ID: 25
+Agent: main
+Task: Code review + full website test + bug fixes + improvements
+
+## Current Project Status (assessment)
+- App is stable. `bun run lint` → exit 0. Dev server: all HTTP 200.
+- Worked example §9 verified: TIME=90, DIST=67, MOT=55.
+- All 11 screens tested and passing via agent-browser.
+
+## Code Review Results
+
+### Checks performed (all passed):
+1. ✅ Lint: exit 0 (clean)
+2. ✅ No console.log/warn in production code (only error-boundary has console.error — intentional)
+3. ✅ No TODO/FIXME/HACK comments in code
+4. ✅ No 'any' TypeScript types
+5. ✅ All 20 components have 'use client' directive
+6. ✅ All setTimeout/Interval have proper cleanup (celebration-burst, question-screen)
+7. ✅ Keyboard nav has addEventListener/removeEventListener cleanup
+8. ✅ All list items have React keys (checked 15+ instances)
+9. ✅ Content files validated by Zod (parseContent in content.ts)
+10. ✅ Store partialize persists all state (27 fields)
+11. ✅ No hardcoded URLs except layout.tsx repository link (intentional)
+12. ✅ 11 role attributes present across components (status, img, note)
+13. ✅ Content consistency: study (5/7/11/3/13), project (3/6/7/1/6)
+
+### Bugs found and fixed:
+1. **Memory leak in plan-screen.tsx**: The `setTimeout` for the `justChecked` animation overlay (700ms) was not being cleaned up on component unmount. Fixed by:
+   - Adding a `useRef<ReturnType<typeof setTimeout>>` to hold the timeout reference
+   - Adding a `useEffect` cleanup that clears the timeout on unmount
+   - Clearing any existing timeout before setting a new one
+2. **Missing aria-labels**: Three collapsible trigger buttons in causes-screen.tsx (Ishikawa diagram, review answers) and plan-screen.tsx (study tips) were missing `aria-label` attributes. Fixed by adding descriptive Arabic labels:
+   - "خريطة الأسباب — اضغط للعرض أو الإخفاء"
+   - "مراجعة الإجابات — اضغط للعرض أو الإخفاء"
+   - "نصائح عامة للمذاكرة — اضغط للعرض أو الإخفاء"
+3. **Missing field in exportResearchData**: The `bookmarkedSolutionIds` array was not included in the research data export JSON payload. Fixed by adding it to the payload object.
+
+## Full Website Test Results (11 screens, all PASS)
+1. Welcome Screen — PASS: logo, 4-step preview, domain selector (study/project), consent
+2. Domain Selector — PASS: both domain cards work, selected state animated
+3. Symptom Screen — PASS: 5 symptoms shown with icons and descriptions
+4. Profile Screen — PASS: minutes (15/30/60/90), urgent (yes/no), start button enabled after both answered
+5. Questions Screen — PASS: 7 questions answered via keyboard (2,2,1,4,2,2,2), trajectory chart appears, live score toast works
+6. Causes Screen — PASS: TIME=90 (high), DIST=67 (medium), MOT=55 (medium), الأقرب badge on rank 1, Ishikawa diagram, trajectory recap, review answers
+7. Solutions Screen — PASS: weight sliders, comparison table, expandable details, قارن حلوين button, bookmarks
+8. Scenarios Screen — PASS: 3 solution tabs (best/expected/worst), شروط النجاح
+9. Plan Screen — PASS: 7-day timeline, تقدّمك في الخطة, تذكير يومي, study tips, save/export/share buttons
+10. Follow-up Screen — PASS: diagnosis recap (symptom, causes, solutions, plan info), questions
+11. Done Screen — PASS: journey summary, animated stats, quick restart, share, wipe buttons
+
+## Files modified
+- `src/components/juzoor/plan-screen.tsx` — fixed setTimeout memory leak + added aria-label
+- `src/components/juzoor/causes-screen.tsx` — added aria-labels to 2 collapsible triggers
+- `src/lib/store.ts` — added bookmarkedSolutionIds to exportResearchData
+
+## Push status
+- Committed: "fix: code review fixes + full test verification" (commit 40bbb84)
+- Push to GitHub: FAILED — token expired/revoked (Bad credentials)
+- User needs to provide a new token to push
+
+## Priority recommendations for next phase
+1. **New GitHub token needed**: The current token (ghp_jRcK...) has been revoked. User needs to create a new one at https://github.com/settings/tokens
+2. **Push pending changes**: Commit 40bbb84 needs to be pushed once new token is available
+3. **Update web repo too**: The web repo (juzoor-web) needs the same code review fixes applied
+4. **English version toggle**: Still the #1 feature request
+5. **Performance audit**: Run Lighthouse on the production build
