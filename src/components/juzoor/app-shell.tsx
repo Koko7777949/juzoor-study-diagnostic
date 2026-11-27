@@ -152,11 +152,14 @@ export function AppShell() {
           <span className="size-9 shrink-0" aria-hidden="true" />
         </div>
         {showProgress && (
-          <div className="max-w-md mx-auto px-4 pb-2">
+          <div className="max-w-md mx-auto px-4 pb-2 flex items-center gap-2">
             <Progress
               value={Math.max(0, Math.min(100, ((stepIndex + 1) / SCREEN_ORDER.length) * 100))}
-              className="bg-app-muted h-1"
+              className="bg-app-muted h-1 flex-1"
             />
+            <span className="text-[10px] text-app-secondary font-bold tabular-nums shrink-0">
+              {Math.round(((stepIndex + 1) / SCREEN_ORDER.length) * 100)}%
+            </span>
           </div>
         )}
       </header>

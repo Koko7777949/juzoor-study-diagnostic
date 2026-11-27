@@ -1430,6 +1430,7 @@ function SolutionComparisonDialog({
               onOpenChange(false);
               onGoToScenarios();
             }}
+            aria-label="اعرض كل السيناريوهات في الصفحة التالية"
             className="text-xs text-app-primary hover:text-app-primary/80 hover:underline self-start flex items-center gap-1 mt-1 ps-1"
           >
             <ChevronLeft className="size-3.5" aria-hidden="true" />
