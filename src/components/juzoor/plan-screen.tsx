@@ -350,10 +350,20 @@ function PlanTimeline({ solution, index }: { solution: Solution; index: number }
     Boolean(dayCheckins[`${checkinScope}-${solution.id}-${dayIdx}`]?.completed),
   );
   const [justChecked, setJustChecked] = React.useState<number | null>(null);
+  const checkTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const estMinutes = Math.max(20, solution.dailyMinutes || 20);
 
   // Detect prefers-reduced-motion for the check overlay
   const prefersReducedMotion = usePrefersReducedMotion();
+
+  // Cleanup timeout on unmount
+  React.useEffect(() => {
+    return () => {
+      if (checkTimeoutRef.current) {
+        clearTimeout(checkTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const handleCheck = (dayIdx: number, v: boolean | "indeterminate") => {
     const next = Boolean(v);
@@ -362,7 +372,10 @@ function PlanTimeline({ solution, index }: { solution: Solution; index: number }
     toggleDayCheckin(solution.id, dayIdx);
     if (next && !wasChecked && !prefersReducedMotion) {
       setJustChecked(dayIdx);
-      window.setTimeout(() => setJustChecked(null), 700);
+      if (checkTimeoutRef.current) {
+        clearTimeout(checkTimeoutRef.current);
+      }
+      checkTimeoutRef.current = setTimeout(() => setJustChecked(null), 700);
     }
   };
 
@@ -660,6 +673,7 @@ function StudyTipsSection({ open, onOpenChange, messages }: StudyTipsSectionProp
           className="touch-target w-full flex items-center gap-2 p-3 text-start hover:bg-app-muted/40 transition-colors"
           aria-expanded={open}
           aria-controls="study-tips-content"
+          aria-label="نصائح عامة للمذاكرة — اضغط للعرض أو الإخفاء"
         >
           <span className="shrink-0 size-8 rounded-full bg-app-accent/30 text-app-primary flex items-center justify-center">
             <Lightbulb className="size-4" aria-hidden="true" />

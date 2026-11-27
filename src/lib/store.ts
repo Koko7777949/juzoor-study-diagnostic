@@ -322,6 +322,7 @@ export const useJuzoor = create<JuzoorStore>()(
           whyAnswers: state.whyAnswers,
           weights: state.weights,
           selectedSolutionIds: state.selectedSolutionIds,
+          bookmarkedSolutionIds: state.bookmarkedSolutionIds,
           planId: state.planId,
           planSavedAt: state.planSavedAt,
           planReviewDate: state.planReviewDate,

@@ -108,6 +108,7 @@ export function CausesScreen() {
             className="touch-target w-full flex items-center gap-2 p-3 text-start hover:bg-app-muted/40 transition-colors"
             aria-expanded={diagramOpen}
             aria-controls="ishikawa-content"
+            aria-label="خريطة الأسباب — اضغط للعرض أو الإخفاء"
           >
             <span className="shrink-0 size-8 rounded-full bg-app-primary/15 text-app-primary flex items-center justify-center">
               <Map className="size-4" aria-hidden="true" />
@@ -235,6 +236,7 @@ export function CausesScreen() {
             className="touch-target w-full flex items-center gap-2 p-3 text-start hover:bg-app-muted/40 transition-colors"
             aria-expanded={reviewOpen}
             aria-controls="review-answers-content"
+            aria-label="مراجعة الإجابات — اضغط للعرض أو الإخفاء"
           >
             <span className="shrink-0 size-8 rounded-full bg-app-primary/15 text-app-primary flex items-center justify-center">
               <ListChecks className="size-4" aria-hidden="true" />
