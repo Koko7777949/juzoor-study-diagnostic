@@ -1,6 +1,6 @@
-# جذور (Juzoor) — Study Problem Diagnostic App
+# جذور (Juzoor) — Life Problem Diagnostic & Solver
 
-> **نظّم وقتك، افهم نفسك** — An Arabic RTL mobile-first web app that guides students from a visible study problem to ranked probable root causes, compared solutions with expected outcomes, and a small-steps 7-day action plan.
+> **نظّم وقتك، افهم نفسك** — An Arabic RTL mobile-first web app that guides anyone from any life problem to ranked probable root causes, compared solutions with expected outcomes, and a small-steps 7-day action plan.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
@@ -11,7 +11,7 @@
 
 ## 📖 Overview
 
-**Juzoor** (Arabic for "Roots") helps secondary-school students (ages 15–18) diagnose the root cause of study problems through a deterministic, branching question flow — no AI, no randomness, no accounts. Every result is explainable, and the user always makes the final decision.
+**Juzoor** (Arabic for "Roots") helps anyone — students, professionals, or anyone facing life challenges — diagnose the root cause of their problems through a deterministic, branching question flow. Whether it's study stress, personal overwhelm, difficult decisions, or team conflicts, Juzoor provides a structured way to understand and solve them. No AI, no randomness, no accounts. Every result is explainable, and the user always makes the final decision.
 
 ### Hard Constraints (from the spec)
 - ✅ **Deterministic rule engine** — no LLM/AI calls at runtime, no randomness
