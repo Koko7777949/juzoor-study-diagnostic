@@ -93,8 +93,8 @@ interface JuzoorStore {
   engineVersion: string;
   startedAt: number | null;
 
-  // Active content bundle (study or project)
-  domain: "study" | "project";
+  // Active content bundle (study, project, or personal)
+  domain: "study" | "project" | "personal";
   content: ContentBundle | null;
 
   // Engine state (kept here for persistence)
@@ -143,12 +143,12 @@ interface JuzoorStore {
   // ============================================================
 
   // Boot
-  init: (domain?: "study" | "project") => void;
+  init: (domain?: "study" | "project" | "personal") => void;
   resetAll: () => void;
   setConsent: (v: boolean) => void;
   generateParticipantCode: () => void;
   wipeData: () => void;
-  setDomain: (d: "study" | "project") => void;
+  setDomain: (d: "study" | "project" | "personal") => void;
 
   // Research data export
   exportResearchData: () => string;
@@ -213,7 +213,7 @@ const initialState = () => ({
   contentVersion: CONTENT_VERSION,
   engineVersion: ENGINE_VERSION,
   startedAt: null as number | null,
-  domain: "study" as "study" | "project",
+  domain: "study" as "study" | "project" | "personal",
   content: null as ContentBundle | null,
   engine: createInitialState({ version: "", symptoms: [], causes: [], questions: [], rules: [], solutions: [] }),
   screen: "welcome" as Screen,

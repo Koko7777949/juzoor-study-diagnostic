@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   EyeOff,
   GraduationCap,
+  Heart,
   Users,
   Check,
   ListChecks,
@@ -66,7 +67,7 @@ export function WelcomeScreen() {
         </motion.div>
         <h1 className="text-5xl font-bold text-app-primary font-cairo">جذور</h1>
         <p className="text-lg text-app-text mt-3 leading-relaxed">
-          حلّل مشكلتك الدراسية خطوة بخطوة
+          حلّل مشكلتك خطوة بخطوة
         </p>
       </motion.div>
 
@@ -142,6 +143,13 @@ export function WelcomeScreen() {
             icon={<GraduationCap className="size-5" aria-hidden="true" />}
             label={messages.domain_study_label}
             description={messages.domain_study_desc}
+          />
+          <DomainCard
+            selected={domain === "personal"}
+            onClick={() => setDomain("personal")}
+            icon={<Heart className="size-5" aria-hidden="true" />}
+            label={messages.domain_personal_label}
+            description={messages.domain_personal_desc}
           />
           <DomainCard
             selected={domain === "project"}

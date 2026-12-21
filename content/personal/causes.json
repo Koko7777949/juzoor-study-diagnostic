@@ -1,0 +1,13 @@
+[
+  { "id": "OVERWHELM", "domain": "personal", "label_ar": "التراكم والضغط", "branch": "الضغط", "description_ar": "عدد المهام والمسؤوليات أكبر من طاقتك، وكل حاجة بتضغط على التانية." },
+  { "id": "CLARITY_P", "domain": "personal", "label_ar": "عدم وضوح الهدف", "branch": "الوضوح", "description_ar": "مش عارف بالظبط إيه اللي عايز تحققه أو ليه، فكل قرار بيبقى صعب." },
+  { "id": "FEAR", "domain": "personal", "label_ar": "الخوف من الفشل", "branch": "الخوف", "description_ar": "تحس إن أي قرار ممكن يغلط، فبتفضل تتردد بدل ما تاخد خطوة." },
+  { "id": "PROCRAST_P", "domain": "personal", "label_ar": "التأجيل", "branch": "التأجيل", "description_ar": "بتأجل لأن المهمة كبيرة أو مش واضحة أو لأن التسرع ما بيديش نتيجة." },
+  { "id": "MOTIVATION_P", "domain": "personal", "label_ar": "ضعف الدافعية", "branch": "الدافعية", "description_ar": "مش لاقي سبب قوي يخليك تحرك أو تغير حاجة في حياتك." },
+  { "id": "HEALTH_HABIT", "domain": "personal", "label_ar": "عادات صحية سيئة", "branch": "الصحة", "description_ar": "نوم غير منتظم، أكل مختل، قلة حركة — بتأثر على مزاجك وتركيزك." },
+  { "id": "SOCIAL_ISOLATION", "domain": "personal", "label_ar": "العزلة الاجتماعية", "branch": "العزلة", "description_ar": "مش بتحكي مع حد عن مشاكلك، فبتتراكم من غير ما تشوف حل." },
+  { "id": "COMMUNICATION", "domain": "personal", "label_ar": "ضعف التواصل", "branch": "التواصل", "description_ar": "الطريقة اللي بتتواصل بيها مع الآخرين بتخلق سوء فهم أو خنقات." },
+  { "id": "EXPECTATIONS", "domain": "personal", "label_ar": "توقعات غير واضحة", "branch": "التوقعات", "description_ar": "كل طرف متوقع حاجة مختلفة، ومحدش واضح في اللي بيدور في دماغه." },
+  { "id": "BOUNDARIES", "domain": "personal", "label_ar": "حدود مش واضحة", "branch": "الحدود", "description_ar": "مش قادر تقول لأ، أو بتحمل مسؤوليات مش بتاعتك." },
+  { "id": "INFO_GATHER", "domain": "personal", "label_ar": "معلومات مش كافية", "branch": "المعلومات", "description_ar": "قرارك قائم على افتراضات، ومحتاج تعرف أكتر قبل ما تقرر." }
+]

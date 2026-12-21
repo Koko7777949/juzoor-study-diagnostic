@@ -1,0 +1,42 @@
+[
+  {
+    "id": "stressed_overwhelmed",
+    "domain": "personal",
+    "label_ar": "محسوس إني مغمور وضغط عليّ",
+    "description_ar": "ضغط نفسي من أسباب متعددة في نفس الوقت، وإحساس إنك مش قادر تتحكم في أي حاجة منهم.",
+    "icon": "BrainCircuit",
+    "priors": { "OVERWHELM": 2, "BOUNDARIES": 1, "CLARITY_P": 1 }
+  },
+  {
+    "id": "cant_decide",
+    "domain": "personal",
+    "label_ar": "مش قادر أقرر قرار مهم",
+    "description_ar": "قرار كبير معلق، وكل خيار عنده مزايا وعيوب وبتدور في حلقة مفرغة.",
+    "icon": "Scale",
+    "priors": { "CLARITY_P": 2, "FEAR": 2, "INFO_GATHER": 1 }
+  },
+  {
+    "id": "procrastinating",
+    "domain": "personal",
+    "label_ar": "بتأجل حاجة مهمة عليّ",
+    "description_ar": "في حاجة عارف إنها مهمة، بس بتفضل تؤجلها كل يوم من غير سبب واضح.",
+    "icon": "Clock",
+    "priors": { "PROCRAST_P": 2, "MOTIVATION_P": 2, "CLARITY_P": 1 }
+  },
+  {
+    "id": "unhappy_routine",
+    "domain": "personal",
+    "label_ar": "حاسس إني في حلقة مفرغة ومش مبسوط",
+    "description_ar": "يومك متكرر، مشاكل نفسية متراكمة، ومفيش تغيير حقيقي في حياتك.",
+    "icon": "Heart",
+    "priors": { "MOTIVATION_P": 2, "HEALTH_HABIT": 1, "SOCIAL_ISOLATION": 1 }
+  },
+  {
+    "id": "conflict_with_someone",
+    "domain": "personal",
+    "label_ar": "في خنقة أو مشكلة مع حد",
+    "description_ar": "خلاف مع شخص مهم في حياتك، والاتصال بينكم بقى صعب أو متوتر.",
+    "icon": "MessageSquareReply",
+    "priors": { "COMMUNICATION": 3, "EXPECTATIONS": 2 }
+  }
+]

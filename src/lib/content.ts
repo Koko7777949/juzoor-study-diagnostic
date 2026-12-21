@@ -25,6 +25,13 @@ import projectQuestions from "../../content/project/questions.json";
 import projectRules from "../../content/project/rules.json";
 import projectSolutions from "../../content/project/solutions.json";
 
+// personal domain
+import personalSymptoms from "../../content/personal/symptoms.json";
+import personalCauses from "../../content/personal/causes.json";
+import personalQuestions from "../../content/personal/questions.json";
+import personalRules from "../../content/personal/rules.json";
+import personalSolutions from "../../content/personal/solutions.json";
+
 // ui
 import explainJson from "../../content/ui/explain.json";
 import messagesJson from "../../content/ui/messages.json";
@@ -58,6 +65,12 @@ export function loadContent(domain: Domain): ContentBundle {
       questions = projectQuestions as unknown as Question[];
       rules = projectRules as unknown as Rule[];
       solutions = projectSolutions as unknown as Solution[];
+    } else if (domain === "personal") {
+      symptoms = personalSymptoms as unknown as Symptom[];
+      causes = personalCauses as unknown as Cause[];
+      questions = personalQuestions as unknown as Question[];
+      rules = personalRules as unknown as Rule[];
+      solutions = personalSolutions as unknown as Solution[];
     } else {
       throw new Error(`Unknown domain: ${domain as string}`);
     }

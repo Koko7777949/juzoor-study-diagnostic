@@ -192,7 +192,7 @@ export function AppShell() {
       <footer className="relative z-10 mt-auto pt-3 pb-safe px-4 bg-app-bg border-t border-app-primary/10 no-print print:hidden">
         <div className="max-w-md mx-auto flex items-center justify-between gap-2 py-1">
           <p className="text-xs text-app-secondary leading-relaxed">
-            نظّم وقتك، افهم نفسك
+            نظّم وقتك، افهم نفسك، حلّل أي مشكلة
           </p>
           <div className="flex items-center gap-1">
             <ThemeToggle />

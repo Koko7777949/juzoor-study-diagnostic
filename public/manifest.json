@@ -1,7 +1,7 @@
 {
-  "name": "جذور — حلل مشكلتك الدراسية",
+  "name": "جذور — حلل مشكلتك",
   "short_name": "جذور",
-  "description": "تطبيق جذور يرشدك من المشكلة الظاهرة إلى أقرب سبب، ثم يقارن الحلول ويرسم لك خطة صغيرة قابلة للتنفيذ خلال 7 أيام.",
+  "description": "تطبيق جذور يرشدك من أي مشكلة إلى أقرب سبب، ثم يقارن الحلول ويرسم خطة قابلة للتنفيذ.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/",
@@ -9,7 +9,11 @@
   "orientation": "portrait",
   "background_color": "#F8FAFC",
   "theme_color": "#0F6766",
-  "categories": ["education", "productivity", "lifestyle"],
+  "categories": [
+    "education",
+    "productivity",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "/icon-192.png",

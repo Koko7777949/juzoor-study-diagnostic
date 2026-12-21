@@ -4,7 +4,7 @@
 // All content in /content JSON files; types here are validated by Zod.
 // ============================================================
 
-export type Domain = "study" | "project";
+export type Domain = "study" | "project" | "personal";
 
 // Profile (Screen 3)
 export interface Profile {

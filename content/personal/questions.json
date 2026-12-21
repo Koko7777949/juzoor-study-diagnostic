@@ -1,0 +1,120 @@
+[
+  {
+    "id": "P1",
+    "domain": "personal",
+    "kind": "entry",
+    "text_ar": "المشكلة اللي بتقلقك أكتر إيه طبيعتها؟",
+    "priority": 1,
+    "options": [
+      { "id": "a", "label_ar": "ضغط من كتير حاجات مرة واحدة", "evidence": { "OVERWHELM": 3, "BOUNDARIES": 1 } },
+      { "id": "b", "label_ar": "قرار مش قادر أاخده", "evidence": { "CLARITY_P": 2, "FEAR": 2 }, "next": "P1A" },
+      { "id": "c", "label_ar": "بتأجل حاجة عارف إنها مهمة", "evidence": { "PROCRAST_P": 3, "MOTIVATION_P": 1 } },
+      { "id": "d", "label_ar": "مشكلة مع حد واتك فيه خنقة", "evidence": { "COMMUNICATION": 3, "EXPECTATIONS": 2 } },
+      { "id": "unk", "label_ar": "مش عارف", "evidence": {}, "isUnknown": true }
+    ]
+  },
+  {
+    "id": "P1A",
+    "domain": "personal",
+    "kind": "entry",
+    "text_ar": "لما بتفكر في القرار، إيه اللي بيوقفك أكتر؟",
+    "priority": 1,
+    "options": [
+      { "id": "a", "label_ar": "مش عارف إيه اللي عايزه فعلاً", "evidence": { "CLARITY_P": 3 } },
+      { "id": "b", "label_ar": "خايف أغلط وأندم", "evidence": { "FEAR": 3, "PROCRAST_P": 1 } },
+      { "id": "c", "label_ar": "معلومات مش كافية عن الخيارات", "evidence": { "INFO_GATHER": 3, "CLARITY_P": 1 } },
+      { "id": "unk", "label_ar": "مش عارف", "evidence": {}, "isUnknown": true }
+    ]
+  },
+  {
+    "id": "P2",
+    "domain": "personal",
+    "kind": "loop",
+    "text_ar": "بتحس بضغط على مدى قد إيه؟",
+    "priority": 10,
+    "options": [
+      { "id": "a", "label_ar": "من زمان، شهور وكتير حاجات متراكمة", "evidence": { "OVERWHELM": 3, "BOUNDARIES": 2 } },
+      { "id": "b", "label_ar": "من فترة قصيرة بعد حاجة معينة حصلت", "evidence": { "OVERWHELM": 1, "CLARITY_P": 1 } },
+      { "id": "c", "label_ar": "بمراحل، مش دايماً", "evidence": { "OVERWHELM": 1, "HEALTH_HABIT": 1 } },
+      { "id": "unk", "label_ar": "مش عارف", "evidence": {}, "isUnknown": true }
+    ]
+  },
+  {
+    "id": "P3",
+    "domain": "personal",
+    "kind": "loop",
+    "text_ar": "بتحس إنك مش قادر تقول لأ لحد؟",
+    "priority": 20,
+    "options": [
+      { "id": "a", "label_ar": "أيوه، بتحمل مسؤوليات مش بتاعتك", "evidence": { "BOUNDARIES": 3, "OVERWHELM": 2 } },
+      { "id": "b", "label_ar": "أحياناً، في مواقف معينة", "evidence": { "BOUNDARIES": 1 } },
+      { "id": "c", "label_ar": "لأ، عادي بقدر أرفض", "evidence": { "BOUNDARIES": -1 } },
+      { "id": "unk", "label_ar": "مش عارف", "evidence": {}, "isUnknown": true }
+    ]
+  },
+  {
+    "id": "P4",
+    "domain": "personal",
+    "kind": "loop",
+    "text_ar": "عندك حد بتتكلم معاه عن مشاكلك؟",
+    "priority": 30,
+    "options": [
+      { "id": "a", "label_ar": "لأ، بحتفظ كل حاجة جوايا", "evidence": { "SOCIAL_ISOLATION": 3, "OVERWHELM": 1 } },
+      { "id": "b", "label_ar": "في حد واحد بس", "evidence": { "SOCIAL_ISOLATION": 1 } },
+      { "id": "c", "label_ar": "أيوه، عندي ناس بتسمعني", "evidence": { "SOCIAL_ISOLATION": -1 } },
+      { "id": "unk", "label_ar": "مش عارف", "evidence": {}, "isUnknown": true }
+    ]
+  },
+  {
+    "id": "P5",
+    "domain": "personal",
+    "kind": "loop",
+    "text_ar": "نومك وروتينك اليومي منتظم؟",
+    "priority": 40,
+    "options": [
+      { "id": "a", "label_ar": "لأ، نومي مش منتظم وأيامي مش مرتبة", "evidence": { "HEALTH_HABIT": 3, "OVERWHELM": 1 } },
+      { "id": "b", "label_ar": "جزئياً — في أيام كويسة وأيام مش كويسة", "evidence": { "HEALTH_HABIT": 1 } },
+      { "id": "c", "label_ar": "أيوه، منتظم", "evidence": { "HEALTH_HABIT": -1 } },
+      { "id": "unk", "label_ar": "مش عارف", "evidence": {}, "isUnknown": true }
+    ]
+  },
+  {
+    "id": "P6",
+    "domain": "personal",
+    "kind": "loop",
+    "text_ar": "لو لازم تاخد قرار النهاردة، هتحس بإيه؟",
+    "priority": 50,
+    "options": [
+      { "id": "a", "label_ar": "توتر وقلق إن ممكن أغلط", "evidence": { "FEAR": 3, "CLARITY_P": 1 } },
+      { "id": "b", "label_ar": "حايرة — مش شايف أي خيار مناسب", "evidence": { "CLARITY_P": 2, "INFO_GATHER": 2 } },
+      { "id": "c", "label_ar": "هقرر وأشوف النتيجة", "evidence": { "FEAR": -1, "MOTIVATION_P": 1 } },
+      { "id": "unk", "label_ar": "مش عارف", "evidence": {}, "isUnknown": true }
+    ]
+  },
+  {
+    "id": "P7",
+    "domain": "personal",
+    "kind": "loop",
+    "text_ar": "بتأجل لأن المهمة نفسها صعبة ولا لأنك مش في مزاج؟",
+    "priority": 60,
+    "options": [
+      { "id": "a", "label_ar": "المهمة كبيرة ومعرفش أبدأ منين", "evidence": { "PROCRAST_P": 2, "CLARITY_P": 2 } },
+      { "id": "b", "label_ar": "مش في مزاج ولا عندي طاقة", "evidence": { "MOTIVATION_P": 2, "HEALTH_HABIT": 2 } },
+      { "id": "c", "label_ar": "خايف من النتيجة", "evidence": { "FEAR": 2, "PROCRAST_P": 1 } },
+      { "id": "unk", "label_ar": "مش عارف", "evidence": {}, "isUnknown": true }
+    ]
+  },
+  {
+    "id": "P8",
+    "domain": "personal",
+    "kind": "loop",
+    "text_ar": "لو في خنقة مع حد، آخر مرة حاولت تتكلم معاه كانت إمتى؟",
+    "priority": 70,
+    "options": [
+      { "id": "a", "label_ar": "من زمان، مش بنتكلم خالص", "evidence": { "COMMUNICATION": 3, "SOCIAL_ISOLATION": 1 } },
+      { "id": "b", "label_ar": "حاولت بس ما وصلناش لحل", "evidence": { "COMMUNICATION": 2, "EXPECTATIONS": 2 } },
+      { "id": "c", "label_ar": "اتكلمت ووصلنا لحل", "evidence": { "COMMUNICATION": -1, "EXPECTATIONS": -1 } },
+      { "id": "unk", "label_ar": "مش عارف", "evidence": {}, "isUnknown": true }
+    ]
+  }
+]

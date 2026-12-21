@@ -1,0 +1,74 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "content/**"
+      - "public/**"
+      - "package.json"
+      - "capacitor.config.ts"
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build web app (static export)
+        run: |
+          # Override next.config.ts with mobile config
+          cp next.config.mobile.ts next.config.ts.bak
+          cp next.config.mobile.ts next.config.ts
+          npx next build
+          mv next.config.ts.bak next.config.ts
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Add Android platform
+        run: npx cap add android || true
+
+      - name: Sync web assets to Android
+        run: npx cap sync android
+
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Rename APK
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk juzoor-debug.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: juzoor-debug-apk
+          path: juzoor-debug.apk
+          retention-days: 30
+
+      - name: Upload APK to release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: latest-apk
+          name: "جذور — APK للتنزيل"
+          body: "أحدث نسخة APK من تطبيق جذور. نزّل الملف وثبّته على هاتفك."
+          files: juzoor-debug.apk
+          overwrite_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
